@@ -51,4 +51,4 @@ out/
 # Local configuration files that might contain passwords
 local.properties/
 
-**/src/main/resources/ssl/*
+!**/src/main/resources/ssl/*.jks
