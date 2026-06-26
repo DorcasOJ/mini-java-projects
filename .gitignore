@@ -35,3 +35,20 @@ out/
 
 ### VS Code ###
 .vscode/
+
+# SSL Certificates and Keys
+*.pem
+*.crt
+*.key
+*.csr
+*.der
+
+# Java Keystores and Truststores
+*.jks
+*.keystore
+*.truststore
+
+# Local configuration files that might contain passwords
+local.properties
+
+!**/src/main/resources/ssl/
