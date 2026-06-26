@@ -49,6 +49,4 @@ out/
 *.truststore
 
 # Local configuration files that might contain passwords
-local.properties
-
-!**/src/main/resources/ssl/
+local.properties/
