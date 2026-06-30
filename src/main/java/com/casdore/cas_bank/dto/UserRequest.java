@@ -10,6 +10,7 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @Builder
 public class UserRequest {
+    private String bvn;
     private String firstName;
     private String lastName;
     private String otherName;
@@ -19,5 +20,6 @@ public class UserRequest {
     private String email;
     private String phoneNumber;
     private String alternativePhoneNumber;
+    private String accountType;
 //    private String status;
 }

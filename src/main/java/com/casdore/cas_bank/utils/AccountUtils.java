@@ -14,6 +14,7 @@ public class AccountUtils {
     public static final String CREDIT_ACCOUNT_NOT_EXIST_CODE = "009";
     public static final String ACCOUNT_TRANSFER_SUCCESS_CODE = "010";
     public static final String ACCOUNT_REVERSAL_SUCCESS_CODE = "011";
+    public static final String SAME_SENDER_AND_RECEIVER_CODE = "012";
 
 
 
@@ -28,6 +29,7 @@ public class AccountUtils {
     public static final String DEBIT_ACCOUNT_NOT_EXIST_MESSAGE = "Debit Account does not exist";
     public static final String CREDIT_ACCOUNT_NOT_EXIST_MESSAGE = "Credit Account does not exit";
     public static final String ACCOUNT_NOT_EXIST_MESSAGE = "Account does not exist";
+    public static final String SAME_SENDER_AND_RECEIVER_MESSAGE = "Sender is the same as receiver";
 
 
     public static String generateAccountNumber() {

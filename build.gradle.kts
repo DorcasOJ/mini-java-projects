@@ -24,6 +24,7 @@ dependencies {
 	implementation ("org.springdoc:springdoc-openapi-starter-webmvc-ui:2.8.9")
 	implementation("com.itextpdf:itextpdf:5.5.13.5")
 	implementation ("org.springframework.boot:spring-boot-starter-amqp")
+	implementation ("org.postgresql:postgresql")
 
 	compileOnly("org.projectlombok:lombok")
 	runtimeOnly("com.mysql:mysql-connector-j")

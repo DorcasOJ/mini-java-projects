@@ -45,8 +45,8 @@ public class userController {
             responseCode = "200",
             description = "Http Status 200 CREATED"
     )
-    public BankResponse balanceEnquiry(@RequestBody EnquiryRequest request) {
-        return userService.balanceEnquiry(request);
+    public BankResponse balanceEnquiry(@RequestParam String accountNumber) {
+        return userService.balanceEnquiry(accountNumber);
     }
 
     @GetMapping("nameEnquiry")
@@ -58,8 +58,8 @@ public class userController {
             responseCode = "200",
             description = "Http Status 200 CREATED"
     )
-    public String nameEnquiry(@RequestBody EnquiryRequest request) {
-        return userService.nameEnquiry(request);
+    public String nameEnquiry(@RequestParam String accountNumber) {
+        return userService.nameEnquiry(accountNumber);
     }
 
 

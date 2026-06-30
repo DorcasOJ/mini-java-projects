@@ -7,6 +7,7 @@ import org.hibernate.annotations.UpdateTimestamp;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Getter
 @Setter
@@ -26,17 +27,21 @@ public class User {
     private String otherName;
     private String gender;
     private String address;
-    private String accountNumber;
+    private String bvn;
     private String email;
     private String phoneNumber;
     private String alternativePhoneNumber;
-    private String status;
+//    private String status;
     private String stateOfOrigin;
-    private BigDecimal accountBalance;
+//    private BigDecimal accountBalance;
+
     @CreationTimestamp
     private LocalDateTime createdAt;
     @UpdateTimestamp
     private LocalDateTime modifiedAt;
+
+    @OneToMany(mappedBy = "user")
+    private List<Account> accounts;
 
 
 }

@@ -1,5 +1,6 @@
 package com.casdore.cas_bank.controller;
 
+import com.casdore.cas_bank.entity.LedgerEntry;
 import com.casdore.cas_bank.entity.Transaction;
 import com.casdore.cas_bank.service.impl.BankStatement;
 import com.itextpdf.text.DocumentException;
@@ -28,7 +29,7 @@ public class TransactionController {
 //            responseCode = "200",
 //            description = "Http Status 200 CREATED"
 //    )
-    public List<Transaction> generateBankStatement(
+    public List<LedgerEntry> generateBankStatement(
             @RequestParam String accountNumber,
             @RequestParam String startDate,
             @RequestParam String endDate ) throws DocumentException, FileNotFoundException {

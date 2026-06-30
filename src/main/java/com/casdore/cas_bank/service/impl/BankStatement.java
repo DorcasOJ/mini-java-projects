@@ -1,8 +1,12 @@
 package com.casdore.cas_bank.service.impl;
 
 import com.casdore.cas_bank.dto.EmailDetails;
+import com.casdore.cas_bank.entity.Account;
+import com.casdore.cas_bank.entity.LedgerEntry;
 import com.casdore.cas_bank.entity.Transaction;
 import com.casdore.cas_bank.entity.User;
+import com.casdore.cas_bank.repository.AccountRepository;
+import com.casdore.cas_bank.repository.LedgerRepository;
 import com.casdore.cas_bank.repository.TransactionRepository;
 import com.casdore.cas_bank.repository.UserRepository;
 import com.itextpdf.text.*;
@@ -32,7 +36,13 @@ public class BankStatement {
     private TransactionRepository transactionRepository;
 
     @Autowired
+    private LedgerRepository ledgerRepository;
+
+    @Autowired
     private UserRepository userRepository;
+
+    @Autowired
+    private AccountRepository accountRepository;
 
     @Autowired
     private EmailService emailService;
@@ -44,11 +54,12 @@ public class BankStatement {
     send the file via email
      */
 
-    public List<Transaction> generateStatement(String accountNumber, String startDate, String endDate) throws FileNotFoundException, DocumentException {
+    public List<LedgerEntry> generateStatement(String accountNumber, String startDate, String endDate) throws FileNotFoundException, DocumentException {
         LocalDate start = LocalDate.parse(startDate, DateTimeFormatter.ISO_DATE);
         LocalDate end = LocalDate.parse(endDate, DateTimeFormatter.ISO_DATE);
-        List<Transaction> transactionList = transactionRepository.findByAccountNumber(accountNumber).stream()
-//                        .filter(transaction -> accountNumber.equals(transaction.getAccountNumber()))
+        Account userAccount = accountRepository.findByAccountNumber(accountNumber);
+        List<LedgerEntry> ledgerEntries = ledgerRepository.findByAccount(userAccount).stream()
+//                        .filter(entry -> accountNumber.equals(entry.getAccount().getAccountNumber()))
 //                .filter(transaction -> accountNumber.equals(transaction.getAccountNumber()))
 //                .filter(transaction -> start.isEqual(transaction.getCreatedAt().toLocalDate()))
 //                .filter(transaction -> end.isEqual(transaction.getCreatedAt().toLocalDate()) )
@@ -57,7 +68,9 @@ public class BankStatement {
                                 && !transaction.getCreatedAt().toLocalDate().isAfter(end)
                 )
                 .toList();
-        User user = userRepository.findByAccountNumber(accountNumber);
+
+        User user = accountRepository.findByAccountNumber(accountNumber).getUser();
+
         String customerName = user.getFirstName() + " "+ user.getLastName() + " " + user.getOtherName();
 
         Rectangle statementSize = new com.itextpdf.text.Rectangle(PageSize.A4);
@@ -114,9 +127,9 @@ public class BankStatement {
         transactionTable.addCell(transactionAmount);
         transactionTable.addCell(status);
 
-        transactionList.forEach(transaction -> {
+        ledgerEntries.forEach(transaction -> {
             transactionTable.addCell(new Phrase(transaction.getCreatedAt().toString()));
-            transactionTable.addCell(new Phrase(transaction.getTransactionType()));
+            transactionTable.addCell(new Phrase(transaction.getEntryType().name()));
             transactionTable.addCell(new Phrase(transaction.getAmount().toString()));
             transactionTable.addCell(new Phrase(transaction.getStatus().toString()));
         });
@@ -140,7 +153,7 @@ public class BankStatement {
                 .attachment(FILE)
                 .build();
         emailService.sendEmailWithAttachment(emailDetails);
-        return transactionList;
+        return ledgerEntries;
 
     }
 
